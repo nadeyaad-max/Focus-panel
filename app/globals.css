@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-panel-bg text-panel-text font-body antialiased;
+  }
+  ::selection {
+    @apply bg-amber/30;
+  }
+  *:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-teal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Subtle instrument-panel texture: a faint radial vignette + hairline grid */
+.panel-texture {
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(232, 163, 61, 0.06), transparent 45%),
+    radial-gradient(circle at 85% 100%, rgba(79, 176, 165, 0.06), transparent 45%);
+}
